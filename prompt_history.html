@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Campaign Analyzer — Prompt History</title>
+  <style>
+    :root { color-scheme: light; --navy:#14243a; --teal:#168f91; --ink:#243247; --muted:#617187; --line:#dce4ed; --paper:#f4f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    header { background:linear-gradient(120deg,#14243a,#244364); color:white; padding:48px max(24px,calc((100% - 1000px)/2)); }
+    header p { color:#c8d6e5; margin:.4rem 0 0; }
+    main { max-width:1000px; margin:28px auto; padding:0 20px 48px; }
+    nav, article { background:white; border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 16px #14243a0a; }
+    nav { padding:20px 24px; margin-bottom:22px; }
+    nav h2 { margin:0 0 8px; font-size:1.1rem; }
+    nav ol { margin:0; padding-left:22px; columns:2; }
+    a { color:#146f79; }
+    article { padding:24px; margin:18px 0; scroll-margin-top:16px; }
+    article h2 { color:var(--navy); margin:0 0 6px; font-size:1.25rem; }
+    .tag { display:inline-block; background:#e5f5f3; color:#176e70; padding:2px 9px; border-radius:99px; font-size:.8rem; font-weight:650; margin:4px 0 10px; }
+    .summary { color:var(--muted); margin:4px 0 14px; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f5f7fa; border:1px solid var(--line); border-radius:9px; padding:16px; margin:0; font: .9rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    footer { text-align:center; color:var(--muted); padding:8px 0 28px; font-size:.9rem; }
+    @media(max-width:650px) { nav ol { columns:1; } header { padding:34px 22px; } article { padding:18px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Ad Campaign Performance Analyzer</h1>
+  <p>Prompt history and the Vibe Coding task each prompt described</p>
+</header>
+<main>
+  <nav aria-label="Prompt index">
+    <h2>Prompts in this project</h2>
+    <ol>
+      <li><a href="#prompt-1">Inspect the data with Pandas</a></li>
+      <li><a href="#prompt-2">Clean the campaign CSV</a></li>
+      <li><a href="#prompt-3">Calculate advertising metrics</a></li>
+      <li><a href="#prompt-4">Build the first Streamlit dashboard</a></li>
+      <li><a href="#prompt-5">Review dashboard functionality</a></li>
+      <li><a href="#prompt-6">Redesign the dashboard UI/UX</a></li>
+      <li><a href="#prompt-7">Improve filter value contrast</a></li>
+      <li><a href="#prompt-8">Fix white filter fields (with screenshot)</a></li>
+      <li><a href="#prompt-9">Create project README</a></li>
+    </ol>
+  </nav>
+
+  <article id="prompt-1">
+    <h2>1. Inspect the data with Pandas</h2>
+    <span class="tag">Data exploration · Python basics</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Created a first small analysis script so a beginner could inspect the source CSV and understand its shape, fields, missing values, and numeric summaries.</p>
+    <pre>I am a beginner learning Python and Vibe Coding.
+
+I have a CSV file named campaign_data.csv in my project folder.
+
+Please write beginner-friendly Python code in test_data.py using Pandas to:
+
+1. Read campaign_data.csv.
+2. Display the first 5 rows.
+3. Display the number of rows and columns.
+4. Display all column names.
+5. Check whether any values are missing.
+6. Display basic statistical information about numeric columns.
+
+Explain each part of the code in simple language. Do not create any additional files.</pre>
+  </article>
+
+  <article id="prompt-2">
+    <h2>2. Clean the campaign CSV</h2>
+    <span class="tag">Data cleaning · Missing-data safety</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Added a repeatable data-preparation step: deduplicate, trim text, standardize Google, parse dates, convert metrics, report missing values, and save to a separate output without overwriting the source.</p>
+    <pre>I am a beginner learning Python and Pandas.
+
+I have a file called campaign_data.csv in my project folder.
+
+Please write beginner-friendly code in clean_data.py that:
+
+1. Loads campaign_data.csv using Pandas.
+2. Displays the original number of rows.
+3. Removes completely duplicated rows.
+4. Removes extra spaces from text columns.
+5. Standardizes the Platform names so Google, google, and GOOGLE become Google.
+6. Converts Date into a proper date format.
+7. Converts Spend, Impressions, Clicks, Conversions, and Revenue into numeric columns if those columns exist.
+8. Displays missing values in each column.
+9. Displays the cleaned data and the new number of rows.
+10. Saves the cleaned data into a new file called cleaned_campaign_data.csv.
+
+Important:
+
+- Do not silently replace missing advertising metrics with zero.
+- Do not delete rows just because some values are missing.
+- Explain each step in simple language.
+- Keep the original campaign_data.csv unchanged.
+- Handle errors with clear beginner-friendly messages.</pre>
+  </article>
+
+  <article id="prompt-3">
+    <h2>3. Calculate advertising metrics</h2>
+    <span class="tag">Metric engineering · Safe calculations</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Built a metric-calculation script that checks for source columns, handles zero denominators as missing, explains unavailable metrics, and writes a separate metrics dataset.</p>
+    <pre>I am a beginner learning Python, Pandas, and Vibe Coding.
+
+I have a cleaned advertising dataset called cleaned_campaign_data.csv.
+
+Please create Python code in calculate_metrics.py that:
+
+1. Loads cleaned_campaign_data.csv using Pandas.
+2. Displays all available column names.
+3. Calculates the following metrics if the required columns exist:
+   - CTR = Clicks / Impressions * 100
+   - CPC = Spend / Clicks
+   - Conversion Rate = Conversions / Clicks * 100
+   - CPA = Spend / Conversions
+   - ROAS = Revenue / Spend
+   - ROI = (Revenue - Spend) / Spend * 100
+4. Handles division by zero safely by returning missing values instead of infinity.
+5. Does not invent missing columns or values.
+6. If Revenue is unavailable, explain that ROAS and ROI cannot be calculated.
+7. Displays the first 10 rows with the calculated metrics.
+8. Displays average values for the calculated metrics.
+9. Saves the resulting dataset as campaign_metrics.csv.
+
+Important:
+
+- Use the cleaned_campaign_data.csv file.
+- Do not change the original or cleaned CSV files.
+- Explain every calculation in beginner-friendly language.
+- Use clear error messages if a required column is missing.</pre>
+  </article>
+
+  <article id="prompt-4">
+    <h2>4. Build the first Streamlit dashboard</h2>
+    <span class="tag">Dashboard · Filters · Plotly</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Turned campaign metrics into an interactive app with date/platform/campaign filtering, summary KPIs, platform comparisons, campaign details, time trends, and graceful handling of optional data.</p>
+    <pre>I am a beginner building an Ad Campaign Performance Analyzer using Python, Pandas, Streamlit, and Plotly.
+
+I already have a file named campaign_metrics.csv containing my cleaned advertising data and calculated metrics.
+
+Please build my first dashboard in app.py.
+
+Requirements:
+
+1. Load campaign_metrics.csv using Pandas.
+2. Add a dashboard title: Ad Campaign Performance Analyzer.
+3. Add a sidebar with filters for:
+   - Date range
+   - Platform
+   - Campaign
+4. Add an Overview section with KPI cards for:
+   - Total Spend
+   - Total Impressions
+   - Total Clicks
+   - Total Conversions
+   - Total Revenue
+   - ROAS
+5. Add a Platform Comparison section with charts comparing spend, clicks, conversions, and ROAS by platform.
+6. Add a Campaign Details section with a table showing campaign performance.
+7. Add a Time-Series section showing spend, clicks, conversions, and revenue over time.
+8. Ensure all sidebar filters update every dashboard section.
+9. Use Plotly for interactive charts.
+10. Handle missing or optional columns gracefully. Do not invent data.
+11. Format currency, percentages, and ROAS clearly.
+12. Include clear comments explaining the code for a beginner.
+
+Important:
+
+- Inspect the actual CSV column names before writing the code.
+- Do not assume column names that are not present.
+- Do not modify my existing CSV files.
+- If there is a problem with the dataset, explain it clearly rather than hiding it.</pre>
+  </article>
+
+  <article id="prompt-5">
+    <h2>5. Review dashboard functionality</h2>
+    <span class="tag">Code review · Correctness · Edge cases</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Asked for an audit of filter flow, filtered KPIs, formula correctness, weighted ratios, zero handling, empty selections, charts, date order, and invalid data. The review led to fixes in the campaign-level ratio calculations, blank-name filtering, and chart axes.</p>
+    <pre>I have built my Ad Campaign Performance Analyzer using Streamlit, Pandas, and Plotly.
+
+My dashboard is running successfully.
+
+Please review my existing app.py and check the following:
+
+1. All sidebar filters work correctly.
+2. Date, platform, and campaign filters update every dashboard section.
+3. KPI values are calculated using the filtered data.
+4. CTR, CPC, Conversion Rate, CPA, ROAS, and ROI are calculated correctly.
+5. Ratios are recalculated using filtered totals, rather than taking simple averages of individual campaign ratios.
+6. Division by zero is handled safely.
+7. Empty filter results display a helpful message instead of causing an error.
+8. Charts have clear titles, axis labels, and legends.
+9. Dates are displayed in chronological order.
+10. Missing or invalid data does not crash the dashboard.
+
+Important:
+
+- Inspect my actual code and CSV column names.
+- Do not invent data.
+- Do not change my original CSV files.
+- Explain any problems you find.
+- Make only necessary changes to app.py.
+- Explain the changes in beginner-friendly language.</pre>
+  </article>
+
+  <article id="prompt-6">
+    <h2>6. Redesign the dashboard UI/UX</h2>
+    <span class="tag">Visual design · Responsive dashboard</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Requested a premium executive presentation while preserving working data and filter logic: navy/white/gray styling, date-aware header, KPI cards, platform and time charts, campaign table, reset option, and responsive layout.</p>
+    <pre>I want to professionally redesign my existing Ad Campaign Performance Analyzer dashboard.
+
+IMPORTANT: My current Streamlit dashboard works successfully. The CSV loading, calculations, and sidebar filters are already working. I want to improve the UI/UX without breaking the existing functionality.
+
+Use my attached visual reference as the design inspiration.
+
+DESIGN DIRECTION:
+
+Create a premium executive marketing analytics dashboard inspired by modern enterprise analytics products.
+
+1. OVERALL DESIGN
+- Use a professional navy blue, white, and light gray color palette.
+- Use a clean, modern, enterprise-style layout.
+- Use consistent spacing, padding, typography, and alignment.
+- Use subtle shadows, rounded corners, and light borders.
+- Avoid the default plain Streamlit appearance.
+- Make the dashboard responsive to different screen sizes.
+
+2. HEADER
+- Add a professional brand name: ADPULSE ANALYTICS.
+- Add the page title: Executive Overview.
+- Add a short subtitle: Ad Campaign Performance.
+- Show the selected reporting date range.
+- Use a clean, professional header.
+
+3. SIDEBAR
+- Create a dark navy blue sidebar.
+- Add the heading FILTERS.
+- Keep my existing working filters: Date range, Platform, Campaign.
+- Improve their styling and spacing.
+- Include a clear/reset filters option if practical.
+- Keep all filters connected to every dashboard section.
+
+4. KPI CARDS
+Create six attractive KPI cards: Total Spend, Total Clicks, Total Conversions, Total Revenue, ROAS, ROI.
+Each card should have a small descriptive label, a large readable metric value, a suitable icon if practical, and consistent styling and spacing.
+Do not invent percentage changes or comparison badges. Only show changes when they can actually be calculated from available historical data.
+
+5. CHARTS
+Platform Performance: Spend by platform, Conversions by platform, ROAS by platform.
+Performance Trends: Spend and revenue over time; Clicks and conversions over time.
+Use navy blue and teal accents, clear axis labels, attractive tooltips, light gridlines, professional chart titles, and consistent chart heights.
+
+6. CAMPAIGN DETAILS
+Create a professional campaign performance table. Improve column spacing and readability. Format currency, percentages, and ROAS consistently. Keep all existing calculated metrics.
+
+7. LAYOUT
+Arrange the dashboard in this order: Header, KPI cards, Platform performance charts, Time-series charts, Campaign details table. Avoid oversized charts and excessive empty spaces.
+
+8. TECHNICAL REQUIREMENTS
+Preserve my existing Pandas data processing, working sidebar filters, and actual calculations and formulas. Ensure charts and KPI cards use filtered data. Handle empty filter results gracefully. Do not introduce fabricated data. Do not create demographic, traffic-source, or engagement charts because my dataset does not necessarily contain those fields. Do not modify my CSV files. Do not unnecessarily create additional Python files.
+
+9. CODE QUALITY
+Keep the code beginner-friendly. Add comments explaining important sections. Use reusable functions for KPI cards and chart styling where appropriate. Keep the application working with my existing dataset.
+
+Before changing anything, inspect my existing app.py and understand how its filters and calculations work.
+
+Then redesign the complete UI while preserving the functionality.
+
+Finally, explain what you changed and how I can run the redesigned dashboard.</pre>
+  </article>
+
+  <article id="prompt-7">
+    <h2>7. Improve filter value contrast</h2>
+    <span class="tag">CSS refinement · Accessibility</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Follow-up visual correction to make selected filter values easier to read without changing filters or calculations.</p>
+    <pre>Please correct or update the color of the filter text value</pre>
+  </article>
+
+  <article id="prompt-8">
+    <h2>8. Fix white filter fields (with screenshot)</h2>
+    <span class="tag">CSS debugging · Contrast fix</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Used a screenshot to identify pale text on white filter fields. The CSS update targeted the date input value, multiselect chips, and reset button text for contrast.</p>
+    <pre>Please correct or update the color of the filter text value. All the filter text box are white color. So unable to see the filter value properly, due the background color also white. Please correct this CSS properly</pre>
+    <p>The prompt included a screenshot showing the dashboard sidebar and the low-contrast date-range value.</p>
+  </article>
+
+  <article id="prompt-9">
+    <h2>9. Create project README</h2>
+    <span class="tag">Documentation · Onboarding</span>
+    <p class="summary"><strong>Vibe Coding part:</strong> Documented project files, dependencies, run commands, cleaning and calculation workflow, formulas, dashboard features, and common troubleshooting steps for beginners.</p>
+    <pre>Please create the ReadME file for this project with all the details.</pre>
+  </article>
+
+  <footer>Prompt history for the Ad Campaign Performance Analyzer project.</footer>
+</main>
+</body>
+</html>
